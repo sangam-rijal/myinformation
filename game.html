@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Hearts</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1e1e2f, #0d0d0f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      flex-direction: column;
+    }
+    canvas {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      text-align: center;
+      background: rgba(0,0,0,0.7);
+      padding: 20px 30px;
+      border-radius: 12px;
+      display: none;
+    }
+    #message button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #4f9fff;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+  <div id="message"></div>
+
+  <div class="controls">
+    <div class="ctrl-btn" id="leftBtn">Left</div>
+    <div class="ctrl-btn" id="rightBtn">Right</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const playerImg = new Image();
+    playerImg.src = "me.jpg";
+
+    const popSound = new Audio("https://www.myinstants.com/media/sounds/pop-cat.mp3");
+    const missSound = new Audio("https://www.myinstants.com/media/sounds/vine-boom.mp3");
+
+    let basket, hearts, score, gameOver, gameTimer, difficultyTimer;
+
+    function initGame() {
+      basket = { x: canvas.width/2 - 40, y: canvas.height-80, width: 80, height: 80, speed: 7 };
+      hearts = [];
+      score = 0; gameOver = false;
+      document.getElementById("message").style.display = "none";
+      clearInterval(gameTimer); clearInterval(difficultyTimer);
+      gameTimer = setInterval(spawnHeart, 1000);
+      difficultyTimer = setInterval(() => { hearts.forEach(h => h.speed += 0.5); }, 5000);
+      setTimeout(endGame, 30000);
+      gameLoop();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") basket.x -= basket.speed;
+      if (e.key === "ArrowRight") basket.x += basket.speed;
+    });
+
+    // Swipe controls
+    let startX = null;
+    canvas.addEventListener("touchstart", e => { startX = e.touches[0].clientX; });
+    canvas.addEventListener("touchmove", e => {
+      if (!startX) return;
+      let currentX = e.touches[0].clientX;
+      let diffX = currentX - startX;
+      if (diffX > 30) { basket.x += basket.speed; startX = currentX; }
+      else if (diffX < -30) { basket.x -= basket.speed; startX = currentX; }
+    });
+
+    // On-screen buttons
+    document.getElementById("leftBtn").addEventListener("touchstart", () => { basket.x -= basket.speed*2; });
+    document.getElementById("rightBtn").addEventListener("touchstart", () => { basket.x += basket.speed*2; });
+
+    function spawnHeart() {
+      const x = Math.random()*(canvas.width-20);
+      hearts.push({ x:x, y:-20, size:20, speed:2+Math.random()*2 });
+    }
+
+    function drawBasket() {
+      ctx.save();
+      ctx.drawImage(playerImg, basket.x, basket.y, basket.width, basket.height);
+      ctx.restore();
+    }
+
+    function drawHearts() {
+      ctx.fillStyle = "#ff2b85";
+      ctx.font = "22px Arial";
+      hearts.forEach(h => { ctx.fillText("❤", h.x, h.y); });
+    }
+
+    function updateHearts() {
+      hearts.forEach((h,i) => {
+        h.y += h.speed;
+        if (h.y + h.size > basket.y && h.x > basket.x && h.x < basket.x + basket.width) {
+          hearts.splice(i,1); score++; popSound.currentTime=0; popSound.play();
+        }
+        if (h.y > canvas.height) {
+          hearts.splice(i,1); missSound.currentTime=0; missSound.play();
+        }
+      });
+    }
+
+    function drawScore() {
+      ctx.fillStyle = "#fff"; ctx.font = "16px Inter";
+      ctx.fillText("Score: " + score, 10, 20);
+    }
+
+    function gameLoop() {
+      if (gameOver) return;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      drawBasket(); drawHearts(); updateHearts(); drawScore();
+      requestAnimationFrame(gameLoop);
+    }
+
+    function endGame() {
+      gameOver = true; clearInterval(gameTimer); clearInterval(difficultyTimer);
+      const msg = document.getElementById("message");
+      msg.innerHTML = `
+        <p>You are powerful and unique.</p>
+        <p>Final Score: ${score}</p>
+        <button onclick="initGame()">Play Again</button>
+        <br><br><a href="index.html" style="color:#4f9fff;">← Back</a>
+      `;
+      msg.style.display = "block";
+    }
+
+    initGame();
+  </script>
+</body>
+</html>

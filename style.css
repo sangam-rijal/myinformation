@@ -1,0 +1,238 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(-45deg, #0f0f0f, #1c1c1c, #141414, #0a0a0a);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Main card */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  gap: 30px;
+  max-width: 1000px;
+  width: 90%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Photo */
+.photo img {
+  width: 350px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Info section */
+.info {
+  flex: 1;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.bio {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.note {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+  transform: translateY(-3px);
+}
+
+/* Special accents */
+.btn.insta { border-color: #d62976; }
+.btn.gmail { border-color: #ea4335; }
+.btn.contact { border-color: #4f9fff; }
+.btn.special { border-color: #3bd16f; }
+
+.are-you-more {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #bbb;
+}
+
+/* Center card (for contact page) */
+.card.center {
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+}
+
+.big {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.link {
+  color: #4f9fff;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .card {
+    flex-direction: column;
+    align-items: center;
+  }
+  .photo img {
+    width: 90%;
+  }
+  .info {
+    text-align: center;
+  }
+  .buttons {
+    justify-content: center;
+  }
+}
+/* Are you bored section fix */
+.are-you-more {
+  margin-top: 40px;      /* pushes it down more */
+  text-align: center;    /* centers the text */
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.are-you-more .btn {
+  margin-top: 12px;      /* adds space between text and button */
+  display: inline-block;
+}
+/* Special glow for Contact More */
+.btn.contact {
+  border-color: #00cfff;
+  background: rgba(0, 207, 255, 0.08);
+  box-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
+}
+
+.btn.contact:hover {
+  background: rgba(0, 207, 255, 0.2);
+  box-shadow: 0 0 25px rgba(0, 207, 255, 0.8);
+  transform: translateY(-3px);
+}
+/* Times New Roman for bio */
+.times {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+/* Smaller italic note */
+.small-italic {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #bbb;
+}
+
+/* Animated gradient text */
+h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #00cfff, #ff00ff, #00ff99);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 300%;
+  animation: gradientMove 6s infinite linear;
+  margin-bottom: 15px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% }
+  100% { background-position: 300% }
+}
+
+/* Highlighted words in bio */
+.bio .highlight {
+  color: #00cfff;
+  font-weight: 600;
+}
+
+/* Aqua glow for Contact More text */
+.note strong {
+  color: #00cfff;
+  font-style: italic;
+}
+
+/* Floating card effect */
+.card {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+/* Facebook button */
+.btn.fb {
+  border-color: #1877f2;
+}
+
+.btn.fb:hover {
+  background: rgba(24, 119, 242, 0.2);
+  box-shadow: 0 0 20px rgba(24, 119, 242, 0.7);
+}

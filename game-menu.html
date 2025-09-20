@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game Menu</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .menu {
+      text-align: center;
+    }
+    .menu h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .menu .buttons {
+      justify-content: center;
+    }
+    iframe {
+      margin-top: 20px;
+      width: 80%;
+      height: 300px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="card center menu">
+    <h1>Are you bored?<br>Choose an option</h1>
+    
+    <div class="buttons">
+      <a href="game.html" class="btn special">Girl</a>
+      <a href="#video" class="btn contact" onclick="showVideo()">Boy</a>
+    </div>
+
+    <div id="videoContainer"></div>
+
+    <p style="margin-top:20px;">
+      <a class="link" href="index.html">← Back</a>
+    </p>
+  </div>
+
+  <script>
+    function showVideo() {
+      document.getElementById("videoContainer").innerHTML = `
+        <iframe src="https://www.youtube.com/embed/RWPrBVSH9as?autoplay=1"
+          allow="autoplay; encrypted-media" allowfullscreen>
+        </iframe>
+      `;
+    }
+  </script>
+</body>
+</html>
